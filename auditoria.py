@@ -10,6 +10,7 @@ Sai com código 1 se algo não bater.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -22,6 +23,9 @@ RAIZ = Path(__file__).resolve().parent
 PUB = json.loads((RAIZ / "saida" / "energia.json").read_text(encoding="utf-8"))
 B = (RAIZ / "data" / "bronze").as_posix()
 RES: list[dict] = []
+# O DuckDB pega até 80% da memória por conexão. No PC, três ao mesmo tempo travavam tudo: lá roda uma por vez, com teto.
+NUVEM = bool(os.environ.get("CI"))
+CONFIG = {"threads": 4} if NUVEM else {"threads": 4, "memory_limit": "2GB"}
 
 
 def confere(item: str, publicado: float, refeito: float, folga: float = 0.0) -> None:
@@ -98,16 +102,16 @@ def corte(con: duckdb.DuckDBPyConnection) -> None:
 
 def estimativa(so: str) -> None:
     """A curva própria, refeita com histograma em numpy: índice inteiro no lugar de join."""
-    con = duckdb.connect(config={"threads": 4})
+    con = duckdb.connect(config=CONFIG)
     A = PUB["auditoria"]
     for fonte, pasta, rec, inv, passo in (("eolica", "restricao_coff_eolica_detail_tm", "val_ventoverificado", "flg_dadoventoinvalido", 0.5),
                                           ("solar", "restricao_coff_fotovoltaica_detail_tm", "val_irradianciaverificado", "flg_dadoirradianciainvalido", 50)):
         if fonte != so:
             continue
         for ano in sorted({a for a, f in zip(A["ano"], A["fonte"], strict=True) if f == fonte}):
-            r = con.execute(f"""select dense_rank() over (order by trim(id_ons)) - 1 as u,
-                    dense_rank() over (order by coalesce(nullif(trim(id_ons_conjuntousina), ''), trim(id_ons)), din_instante::timestamp) - 1 as k,
-                    date_diff('day', date '2021-01-04', din_instante::date) // 7 % 2 as dobra,
+            r = con.execute(f"""select dense_rank() over (order by trim(id_ons))::int - 1 as u,
+                    dense_rank() over (order by coalesce(nullif(trim(id_ons_conjuntousina), ''), trim(id_ons)), din_instante::timestamp)::int - 1 as k,
+                    (date_diff('day', date '2021-01-04', din_instante::date) // 7 % 2)::int as dobra,
                     coalesce(round({rec}::double / {passo}), -1)::int as faixa, coalesce(val_geracaoverificada::double, 'nan'::double) as g, coalesce(val_disponibilidade::double, 'nan'::double) as d,
                     coalesce(val_geracaoreferencia::double, 'nan'::double) as ref, coalesce(flg_geracaorestrita, -1)::int as marca,
                     coalesce({inv}, 1) = 0 and coalesce(flg_disponibilidade_invalida, 1) = 0 as valida,
@@ -145,11 +149,13 @@ def estimativa(so: str) -> None:
             usa = completo[k]
             confere(f"{fonte} {ano}: cortado pela ONS na comparação (GWh)", A["oficial"][i], np.asarray(ap["o"])[usa].sum() / 2000, 0.2)
             confere(f"{fonte} {ano}: cortado pela minha curva (GWh)", A["proprio"][i], np.maximum(e - g, 0)[k][usa].sum() / 2000, 0.2)
+            # Solta o ano antes de carregar o próximo: dois anos juntos na memória passam de 6 GB.
+            del r, soma, sabida, faixa, cel, aprende, outra, fx, completo, restr, g, e, o, livre, ap, k, usa
 
 
 def main() -> int:
-    with ThreadPoolExecutor(3) as ex:
-        for t in [ex.submit(corte, duckdb.connect(config={"threads": 4})), ex.submit(estimativa, "eolica"), ex.submit(estimativa, "solar")]:
+    with ThreadPoolExecutor(3 if NUVEM else 1) as ex:
+        for t in [ex.submit(corte, duckdb.connect(config=CONFIG)), ex.submit(estimativa, "eolica"), ex.submit(estimativa, "solar")]:
             t.result()
     RES.sort(key=lambda x: x["item"].startswith(("eolica", "solar")))
     for x in RES:
