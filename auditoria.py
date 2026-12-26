@@ -51,7 +51,7 @@ def corte(con: duckdb.DuckDBPyConnection) -> None:
                 val_geracaonaorealizadaapuradafinal::double as o, coalesce(nullif(trim(cod_razaorestricao), ''), 'SEM') as r, trim(id_subsistema) as sub from {pq('restricao_coff_eolica_tm')}
             union all
             select 'solar', trim(id_ons), trim(nom_usina), trim(id_estado), din_instante::timestamp, val_geracao::double,
-                val_geracaonaorealizadaapuradafinal::double, coalesce(nullif(trim(cod_razaorestricao), ''), 'SEM'), trim(id_subsistema) from {pq('restricao_coff_fotovoltaica_tm')})""")
+                val_geracaonaorealizadaapuradafinal::double, coalesce(nullif(trim(cod_razaorestricao), ''), 'SEM'), trim(id_subsistema) from {pq('restricao_coff_fotovoltaica_tm')})""")  # noqa: S608 caminho e colunas fixos no código, sem entrada externa
 
     def d(sql: str, n: int) -> dict:
         return {tuple(r[:n]): r[n:] for r in con.execute(sql).fetchall()}
@@ -60,10 +60,10 @@ def corte(con: duckdb.DuckDBPyConnection) -> None:
     t = PUB["mensal"]
     for ano in ("2023", "2024", "2025", "2026"):
         confere(f"Cortado em {ano} (GWh)", round(sum(v for m, v in zip(t["mes"], t["cortado"], strict=True) if m.startswith(ano)), 1),
-                con.execute(f"select sum(o) from c where year(t) = {ano}").fetchone()[0], 0.2)
+                con.execute(f"select sum(o) from c where year(t) = {ano}").fetchone()[0], 0.2)  # noqa: S608 caminho e colunas fixos no código, sem entrada externa
     ini = PUB["mensal"]["mes"][0]
     confere("Mês × fonte × UF × motivo: maior diferença (GWh)", 0, maior_diferenca("mensal", ["mes", "fonte", "uf", "razao"],
-            d(f"select mes, fonte, uf, r, sum(g), sum(o) from c where mes >= '{ini}' group by all having sum(g) > 0.005 or sum(o) > 0.0005", 4), ["gerado", "cortado"]), 0.02)
+            d(f"select mes, fonte, uf, r, sum(g), sum(o) from c where mes >= '{ini}' group by all having sum(g) > 0.005 or sum(o) > 0.0005", 4), ["gerado", "cortado"]), 0.02)  # noqa: S608 caminho e colunas fixos no código, sem entrada externa
     confere("Mês × hora × motivo: maior diferença (GWh)", 0, maior_diferenca("hora", ["mes", "hora", "fonte", "razao"],
             d("select mes, hour(t), fonte, r, sum(o) from c where t >= '2023-01-01' group by all having sum(o) > 0.0005", 4), ["cortado"]), 0.002)
     confere("Dia × fonte: maior diferença (GWh)", 0, maior_diferenca("dia", ["dia", "fonte"],
@@ -77,12 +77,12 @@ def corte(con: duckdb.DuckDBPyConnection) -> None:
     confere("Conjuntos de usinas: quantidade", len(cj["ano"]), len(con.execute("select 1 from c where t >= '2023-01-01' group by year(t), fonte, id having sum(o) > 0.1").fetchall()))
 
     carga = dict(con.execute(f"""select din_instante::date::varchar, avg(val_carga::double) / 1000 from {pq('balanco_energia_subsistema_ho')}
-        where trim(id_subsistema) = 'SIN' and din_instante::timestamp >= '2023-01-01' group by 1 having count(*) = 24""").fetchall())
+        where trim(id_subsistema) = 'SIN' and din_instante::timestamp >= '2023-01-01' group by 1 having count(*) = 24""").fetchall())  # noqa: S608 caminho e colunas fixos no código, sem entrada externa
     dia = PUB["dia"]
     confere("Carga do país por dia: maior diferença (GW)", 0, max(abs(v - carga[x]) for x, v in zip(dia["dia"], dia["carga"], strict=True) if v is not None), 0.006)
 
     zero = d(f"""select c.mes, c.fonte, c.uf, c.r, coalesce(sum(o) filter (where cmo <= 1), 0), coalesce(sum(o) filter (where cmo is null), 0)
-        from c left join (select trim(id_subsistema) as sub, din_instante::timestamp as t, val_cmo::double as cmo from {pq('cmo_tm')}) m using (sub, t) group by all""", 4)
+        from c left join (select trim(id_subsistema) as sub, din_instante::timestamp as t, val_cmo::double as cmo from {pq('cmo_tm')}) m using (sub, t) group by all""", 4)  # noqa: S608 caminho e colunas fixos no código, sem entrada externa
     confere("Corte com custo de até R$ 1: maior diferença (GWh)", 0, maior_diferenca("mensal", ["mes", "fonte", "uf", "razao"],
             {k: v for k, v in zero.items() if max(v) > 0.0005}
             | {k: zero[k] for k in zip(t["mes"], t["fonte"], t["uf"], t["razao"], strict=True)}, ["cmo_zero", "sem_cmo"]), 0.002)
@@ -112,7 +112,7 @@ def estimativa(so: str) -> None:
                     coalesce(val_geracaoreferencia::double, 'nan'::double) as ref, coalesce(flg_geracaorestrita, -1)::int as marca,
                     coalesce({inv}, 1) = 0 and coalesce(flg_disponibilidade_invalida, 1) = 0 as valida,
                     coalesce(trim(nom_origemgeracaoreferencia) in ('Curva', 'Irradiância'), false) as curva,
-                from {pq(pasta, ano)} where year(din_instante::timestamp) = {ano}""").fetchnumpy()
+                from {pq(pasta, ano)} where year(din_instante::timestamp) = {ano}""").fetchnumpy()  # noqa: S608 caminho e colunas fixos no código, sem entrada externa
             r = {k: np.asarray(v) for k, v in r.items()}
             # Sem medição ou sem a marca de corte, a meia hora não serve para medir erro: ausente não é zero.
             r["restr"], sabida = r["marca"] == 1, r["marca"] >= 0
@@ -140,7 +140,7 @@ def estimativa(so: str) -> None:
             ap = con.execute(f"""with k as (select distinct coalesce(nullif(trim(id_ons_conjuntousina), ''), trim(id_ons)) as id, din_instante::timestamp as t from {pq(pasta, ano)} where year(din_instante::timestamp) = {ano}),
                 n as (select id, t, row_number() over (order by id, t) - 1 as k from k)
                 select n.k, coalesce(x.val_geracaonaorealizadaapuradafinal::double, 0) as o from n join {pq(f'restricao_coff_{conj}_tm', ano)} x on trim(x.id_ons) = n.id and x.din_instante::timestamp = n.t
-                where x.val_geracaoreferenciafinal is not null""").fetchnumpy()
+                where x.val_geracaoreferenciafinal is not null""").fetchnumpy()  # noqa: S608 caminho e colunas fixos no código, sem entrada externa
             k = np.asarray(ap["k"])
             usa = completo[k]
             confere(f"{fonte} {ano}: cortado pela ONS na comparação (GWh)", A["oficial"][i], np.asarray(ap["o"])[usa].sum() / 2000, 0.2)
