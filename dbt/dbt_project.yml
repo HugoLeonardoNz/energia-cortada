@@ -1,0 +1,22 @@
+name: energia_cortada
+version: "1.0.0"
+config-version: 2
+profile: energia_cortada
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+
+vars:
+  # Abaixo disso (R$/MWh) o custo marginal é tratado como "praticamente zero".
+  cmo_quase_zero: 1.0
+  # Meia hora mínima por faixa de vento/sol para a curva valer.
+  curva_minimo: 8
+  # Teto do fator de capacidade da curva: pouco acima de 1 por ruído de medição.
+  curva_teto: 1.05
+
+models:
+  energia_cortada:
+    staging: {+materialized: view}
+    intermediate: {+materialized: table}
+    marts: {+materialized: table}

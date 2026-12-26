@@ -1,0 +1,10 @@
+energia_cortada:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('EC_WAREHOUSE', '../data/warehouse.duckdb') }}"
+      threads: 2
+      settings:
+        preserve_insertion_order: false
+        memory_limit: "{{ env_var('EC_MEMORIA', '10GB') }}"

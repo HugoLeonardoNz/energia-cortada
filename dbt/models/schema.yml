@@ -1,0 +1,21 @@
+version: 2
+models:
+  - name: int_corte
+    description: Conjunto × meia hora com energia gerada, cortada, motivo e custo marginal.
+    columns:
+      - {name: razao, tests: [{accepted_values: {arguments: {values: [ENE, CNF, REL, PAR]}}}]}
+      - {name: gerado_mwh, tests: [not_null]}
+      - {name: subsistema, tests: [{accepted_values: {arguments: {values: [N, NE, S, SE]}}}]}
+  - name: int_usina_conjunto
+    description: Dimensão tipo 2 de usina × conjunto.
+    columns:
+      - {name: id_conjunto, tests: [not_null]}
+  - name: mart_dia
+    columns:
+      - {name: dia, tests: [not_null]}
+  - name: mart_simulador
+    columns:
+      - {name: instante, tests: [unique, not_null]}
+  - name: mart_auditoria
+    columns:
+      - {name: vies_proprio, tests: [not_null]}

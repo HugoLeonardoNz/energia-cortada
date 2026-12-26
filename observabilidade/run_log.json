@@ -1,0 +1,36 @@
+[
+ {
+  "run_id": "7b5f9d401473",
+  "inicio": "2026-12-26T00:52:44+00:00",
+  "gatilho": "local",
+  "etapas_s": {
+   "ingestao": 7.3,
+   "dbt": 46.3,
+   "publicacao": 0.2
+  },
+  "fonte_modificada": "2026-12-25T22:16:23.000Z",
+  "mb_baixados": 0.0,
+  "arquivos_baixados": 0,
+  "arquivos_pulados": 204,
+  "meses_reescritos": [],
+  "linhas_bronze": 124564972,
+  "modelos_ok": 14,
+  "testes_ok": 15,
+  "testes_alerta": 1,
+  "testes_falha": 0,
+  "erros": 0,
+  "problemas": [
+   {
+    "teste": "cmo_cobre_o_corte",
+    "status": "warn",
+    "linhas": 6
+   }
+  ],
+  "dado_ate": "2026-12-24",
+  "meses_revisados": 0,
+  "kb_publicados": 543,
+  "dias_de_atraso": 1,
+  "status": "alerta",
+  "duracao_s": 53.8
+ }
+]
