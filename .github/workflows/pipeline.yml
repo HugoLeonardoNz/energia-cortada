@@ -50,6 +50,11 @@ jobs:
         id: pipeline
         run: python -m pipeline ${{ inputs.forcar && '--forcar' || '' }}
 
+      # Refaz os números publicados por outro caminho. Se não bater, nada é publicado.
+      - name: Auditar o que vai ser publicado
+        id: auditoria
+        run: python auditoria.py
+
       - name: Guardar bronze e manifesto
         if: success()
         uses: actions/cache/save@v4
@@ -67,7 +72,7 @@ jobs:
           git config user.name "pipeline-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add observabilidade
-          if [ "${{ steps.pipeline.outcome }}" = "success" ]; then git add saida; fi
+          if [ "${{ steps.auditoria.outcome }}" = "success" ]; then git add saida; fi
           git diff --cached --quiet && exit 0
           git commit -m "dados: execução ${{ github.run_id }} (${{ steps.pipeline.outcome }})"
           git push

@@ -29,7 +29,7 @@ CONSULTAS = {
     "mensal": """select strftime(mes, '%Y-%m') as mes, fonte, uf, razao,
         round(sum(gerado_mwh) / 1e3, 2) as gerado, round(sum(cortado_mwh) / 1e3, 3) as cortado,
         round(coalesce(sum(cortado_cmo_zero_mwh), 0) / 1e3, 3) as cmo_zero,
-        round(sum(cortado_sem_cmo_mwh) / 1e3, 3) as sem_cmo
+        round(coalesce(sum(cortado_sem_cmo_mwh), 0) / 1e3, 3) as sem_cmo
         from mart_mensal group by all having gerado > 0 or cortado > 0 order by 1, 2, 3, 4""",
     "hora": """select strftime(mes, '%Y-%m') as mes, hora, fonte, razao, round(sum(cortado_mwh) / 1e3, 3) as cortado
         from mart_hora where mes >= '2023-01-01' group by all having cortado > 0 order by 1, 2, 3, 4""",

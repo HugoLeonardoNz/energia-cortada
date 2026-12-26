@@ -1,8 +1,13 @@
 # Energia cortada
 
+![ci](https://github.com/HugoLeonardoNz/energia-cortada/actions/workflows/ci.yml/badge.svg)
+![pipeline](https://github.com/HugoLeonardoNz/energia-cortada/actions/workflows/pipeline.yml/badge.svg)
+
 Quanto vento e sol o Brasil manda desligar, quando, onde, por quê, e o que uma bateria salvaria. Pipeline sobre o dado aberto da ONS: **124,6 milhões de linhas**, 204 arquivos, 1.657 usinas medidas a cada 30 minutos desde outubro de 2021.
 
 Painel: **[hugonazario.com/energia](https://hugonazario.com/energia/)** · Autor: **Hugo Nazário**
+
+[![Painel](docs/painel.png)](https://hugonazario.com/energia/)
 
 | O que o dado mostrou (25/12/2026) | |
 |---|---|
@@ -51,12 +56,18 @@ Erro: soma das diferenças absolutas ÷ geração real, por conjunto × 30 min, 
 
 **Média ou mediana.** A primeira versão da curva usava mediana, que resiste melhor a medição ruim, mas puxava o total 3,7% para baixo na eólica de 2026. Como o alvo é energia somada, a média é a escolha certa. Ela não zera o viés: na eólica de 2026 ainda sobram −3,0%.
 
+## Auditoria
+
+[`auditoria.py`](auditoria.py) refaz os números publicados a partir da bronze, sem dbt nem warehouse. O corte vem do campo que a ONS manda para a liquidação (o pipeline calcula por referência − geração), e a curva própria é refeita com histograma em numpy. São **41 conferências, todas batendo**. Roda no pipeline semanal, e se uma falhar nada é publicado.
+
+O perfil da base, antes de modelar: nenhuma meia hora repetida em 17 milhões de linhas de conjunto, nenhum dia faltando, todo corte com motivo. Em 2023 há 42.288 medições de geração ausentes, que ficam fora da conta de erro em vez de virar zero.
+
 ## Limites
 
 - A comparação usa só conjuntos com medição válida em todas as usinas: 55% a 63% da energia cortada em 2025 e 2026.
 - Em 2023 e 2024 minha estimativa fica 11% a 21% acima da oficial, com bem menos corte para comparar.
 - O anemômetro lê diferente com a turbina parada. Nenhuma das duas contas corrige isso.
-- O simulador de bateria é um teto: não considera a rede entre a bateria e a usina, nem custo.
+- O simulador de bateria é um teto: não considera a rede entre a bateria e a usina, nem custo. A bateria não descarrega enquanto houver qualquer corte no país.
 - O custo marginal não é publicado em alguns dias. O teste `cmo_cobre_o_corte` avisa quando isso passa de 2% do mês.
 
 ## Rodar
