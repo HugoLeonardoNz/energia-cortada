@@ -7,4 +7,4 @@ energia_cortada:
       threads: 2
       settings:
         preserve_insertion_order: false
-        memory_limit: "{{ env_var('EC_MEMORIA', '10GB') }}"
+        memory_limit: "{{ env_var('EC_MEMORIA', '4GB') }}"
