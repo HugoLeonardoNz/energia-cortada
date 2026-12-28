@@ -1,5 +1,5 @@
 {
- "feita_em": "2026-12-26",
+ "feita_em": "2026-12-28",
  "conferencias": 41,
  "bateram": 41,
  "itens": [
@@ -33,8 +33,8 @@
   },
   {
    "item": "Cortado em 2026 (GWh)",
-   "publicado": 28902.8,
-   "refeito": 28902.8129,
+   "publicado": 29242.7,
+   "refeito": 29242.7379,
    "folga": 0.2,
    "ok": true
   },
@@ -95,6 +95,62 @@
    "ok": true
   },
   {
+   "item": "solar 2024: erro da minha curva",
+   "publicado": 0.143,
+   "refeito": 0.143,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2024: erro da ONS",
+   "publicado": 0.1543,
+   "refeito": 0.1543,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2024: cortado pela ONS na comparação (GWh)",
+   "publicado": 850.2,
+   "refeito": 850.2264,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "solar 2024: cortado pela minha curva (GWh)",
+   "publicado": 1025.8,
+   "refeito": 1025.8151,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "solar 2025: erro da minha curva",
+   "publicado": 0.1897,
+   "refeito": 0.1897,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2025: erro da ONS",
+   "publicado": 0.1886,
+   "refeito": 0.1886,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2025: cortado pela ONS na comparação (GWh)",
+   "publicado": 3234.8,
+   "refeito": 3234.7958,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "solar 2025: cortado pela minha curva (GWh)",
+   "publicado": 3283.1,
+   "refeito": 3283.0743,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
    "item": "eolica 2023: erro da minha curva",
    "publicado": 0.1065,
    "refeito": 0.1065,
@@ -119,6 +175,34 @@
    "item": "eolica 2023: cortado pela minha curva (GWh)",
    "publicado": 1121.9,
    "refeito": 1121.9404,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "solar 2026: erro da minha curva",
+   "publicado": 0.1414,
+   "refeito": 0.1414,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2026: erro da ONS",
+   "publicado": 0.1363,
+   "refeito": 0.1363,
+   "folga": 0.0002,
+   "ok": true
+  },
+  {
+   "item": "solar 2026: cortado pela ONS na comparação (GWh)",
+   "publicado": 5537.8,
+   "refeito": 5537.7577,
+   "folga": 0.2,
+   "ok": true
+  },
+  {
+   "item": "solar 2026: cortado pela minha curva (GWh)",
+   "publicado": 5342.3,
+   "refeito": 5342.2548,
    "folga": 0.2,
    "ok": true
   },
@@ -180,113 +264,29 @@
   },
   {
    "item": "eolica 2026: erro da minha curva",
-   "publicado": 0.1317,
-   "refeito": 0.1317,
+   "publicado": 0.1316,
+   "refeito": 0.1316,
    "folga": 0.0002,
    "ok": true
   },
   {
    "item": "eolica 2026: erro da ONS",
-   "publicado": 0.1434,
-   "refeito": 0.1434,
+   "publicado": 0.1431,
+   "refeito": 0.1431,
    "folga": 0.0002,
    "ok": true
   },
   {
    "item": "eolica 2026: cortado pela ONS na comparação (GWh)",
-   "publicado": 12536.6,
-   "refeito": 12536.624,
+   "publicado": 12677.0,
+   "refeito": 12677.012,
    "folga": 0.2,
    "ok": true
   },
   {
    "item": "eolica 2026: cortado pela minha curva (GWh)",
-   "publicado": 11532.2,
-   "refeito": 11532.1673,
-   "folga": 0.2,
-   "ok": true
-  },
-  {
-   "item": "solar 2024: erro da minha curva",
-   "publicado": 0.143,
-   "refeito": 0.143,
-   "folga": 0.0002,
-   "ok": true
-  },
-  {
-   "item": "solar 2024: erro da ONS",
-   "publicado": 0.1543,
-   "refeito": 0.1543,
-   "folga": 0.0002,
-   "ok": true
-  },
-  {
-   "item": "solar 2024: cortado pela ONS na comparação (GWh)",
-   "publicado": 850.2,
-   "refeito": 850.2264,
-   "folga": 0.2,
-   "ok": true
-  },
-  {
-   "item": "solar 2024: cortado pela minha curva (GWh)",
-   "publicado": 1025.8,
-   "refeito": 1025.8151,
-   "folga": 0.2,
-   "ok": true
-  },
-  {
-   "item": "solar 2025: erro da minha curva",
-   "publicado": 0.1897,
-   "refeito": 0.1897,
-   "folga": 0.0002,
-   "ok": true
-  },
-  {
-   "item": "solar 2025: erro da ONS",
-   "publicado": 0.1886,
-   "refeito": 0.1886,
-   "folga": 0.0002,
-   "ok": true
-  },
-  {
-   "item": "solar 2025: cortado pela ONS na comparação (GWh)",
-   "publicado": 3234.8,
-   "refeito": 3234.7958,
-   "folga": 0.2,
-   "ok": true
-  },
-  {
-   "item": "solar 2025: cortado pela minha curva (GWh)",
-   "publicado": 3283.1,
-   "refeito": 3283.0743,
-   "folga": 0.2,
-   "ok": true
-  },
-  {
-   "item": "solar 2026: erro da minha curva",
-   "publicado": 0.1413,
-   "refeito": 0.1413,
-   "folga": 0.0002,
-   "ok": true
-  },
-  {
-   "item": "solar 2026: erro da ONS",
-   "publicado": 0.1363,
-   "refeito": 0.1363,
-   "folga": 0.0002,
-   "ok": true
-  },
-  {
-   "item": "solar 2026: cortado pela ONS na comparação (GWh)",
-   "publicado": 5445.7,
-   "refeito": 5445.7287,
-   "folga": 0.2,
-   "ok": true
-  },
-  {
-   "item": "solar 2026: cortado pela minha curva (GWh)",
-   "publicado": 5253.1,
-   "refeito": 5253.0882,
+   "publicado": 11668.3,
+   "refeito": 11668.3497,
    "folga": 0.2,
    "ok": true
   }
